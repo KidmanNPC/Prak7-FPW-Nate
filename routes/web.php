@@ -9,6 +9,9 @@ Route::get('/login', [UserController::class, 'showLogin'])->name('login');
 Route::post('/login', [UserController::class, 'login'])->name('login.post');
 Route::post('/logout', [UserController::class, 'logout'])->name('logout');
 
+Route::get('/register', [UserController::class, 'showRegister'])->name('register');
+Route::post('/register', [UserController::class, 'register'])->name('register.post');
+
 Route::middleware('auth')->group(function () {
     Route::get('/', function () {
         return view('layouts.app');

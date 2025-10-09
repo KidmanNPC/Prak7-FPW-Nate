@@ -1,14 +1,21 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta http-equiv="X-UA-Compatible" content="ie=edge">
     <title>Login</title>
 </head>
+
 <body>
 
     <div>
+        @if (session('success'))
+            <div style="color: green;">
+                {{ session('success') }}
+            </div>
+        @endif
         @if ($errors->any())
             <div style="color: red;">
                 {{ $errors->first() }}
@@ -30,7 +37,9 @@
             </div>
             <button type="submit">Login</button>
         </form>
+        <p>Belum punya akun? <a href="{{ route('register') }}">Daftar di sini</a></p>
     </div>
 
 </body>
+
 </html>

@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Hash;
 
 class UserController extends Controller
 {
@@ -24,12 +25,17 @@ class UserController extends Controller
         if (Auth::attempt($credentials)) {
             $request->session()->regenerate();
 
-            return redirect()->intended('/home')->with('success', 'Login berhasil!');
+            return redirect()->intended('/home')->with('success', 'Mantap Login berhasil!');
         }
 
         return back()->withErrors([
-            'email' => 'Email atau password tidak sesuai.',
+            'email' => 'Email tidak sesuai.',
+            'password' => 'password anda kurang panjang'
         ])->onlyInput('email');
+    }
+
+    public function showRegister(){
+        return view('auth.register');
     }
 
     public function register(Request $request) {
@@ -38,10 +44,21 @@ class UserController extends Controller
             'name' => 'required|string|max:255',
             'email' => 'required|string|email|max:255|unique:users',
             'password' => 'required|string|min:6|confirmed',
-        ]);
+        ],
+        [
+            'email.unique' => 'Email ini sudah ke daftar, Silahkan gunakan email lain.',
+            'password.confirmed' => 'Konfirmasi password tidak cocok.',
+            'email.email' => 'Format email tidak valid.',
 
-        User::create($user);
-        return redirect('/home');
+        ]
+    );
+
+        User::create([
+            'name' => $request->name,
+            'email' => $request->email,
+            'password' => Hash::make($request->password),
+        ]);
+        return redirect('/login')->with('success', 'Regitrasinya berhasil kawann!!, silahkan login');
     }
 
     public function logout(Request $request) {
