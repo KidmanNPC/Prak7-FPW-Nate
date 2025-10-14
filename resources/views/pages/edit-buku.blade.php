@@ -1,24 +1,26 @@
-@extends('app')
+@extends('layouts.app')
 
 @section('content')
-    <h1>Welcome to Edit Buku page</h1>
-    <form action="/update-buku/{{$buku->id}}" method="post">
-        @csrf
-        @method('PUT')
-        <div>
-            <label for="">Judul</label>
-            <input type="text" name="judul" value="{{$buku->judul}}">
-        </div>
-        <div>
-            <label for="">Pengarang</label>
-            <input type="text" name="pengarang" value="{{$buku->pengarang}}">
-        </div>
-        <div>
-            <label for="">Penerbit</label>
-            <input type="text" name="penerbit" value="{{$buku->penerbit}}">
-        </div>
-        <div>
-            <button type="submit">Ubah</button>
-        </div>
-    </form>
+    <div class="max-w-md mx-auto bg-white dark:bg-gray-800 rounded-lg shadow-md p-6">
+        <h1 class="text-2xl font-bold mb-6">Edit Buku</h1>
+        <form action="/update-buku/{{$buku->id}}" method="post">
+            @csrf
+            @method('PUT')
+            <div class="mb-4">
+                <label for="judul" class="block text-gray-700 dark:text-gray-300 font-bold mb-2">Judul</label>
+                <input type="text" name="judul" id="judul" value="{{$buku->judul}}" class="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 dark:text-gray-300 dark:bg-gray-700 leading-tight focus:outline-none focus:shadow-outline">
+            </div>
+            <div class="mb-4">
+                <label for="pengarang" class="block text-gray-700 dark:text-gray-300 font-bold mb-2">Pengarang</label>
+                <input type="text" name="pengarang" id="pengarang" value="{{$buku->pengarang}}" class="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 dark:text-gray-300 dark:bg-gray-700 leading-tight focus:outline-none focus:shadow-outline">
+            </div>
+            <div class="mb-4">
+                <label for="penerbit" class="block text-gray-700 dark:text-gray-300 font-bold mb-2">Penerbit</label>
+                <input type="text" name="penerbit" id="penerbit" value="{{$buku->penerbit}}" class="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 dark:text-gray-300 dark:bg-gray-700 leading-tight focus:outline-none focus:shadow-outline">
+            </div>
+            <div>
+                <button type="submit" class="bg-blue-500 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded focus:outline-none focus:shadow-outline">Ubah</button>
+            </div>
+        </form>
+    </div>
 @endsection
