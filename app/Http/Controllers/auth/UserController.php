@@ -25,12 +25,12 @@ class UserController extends Controller
         if (Auth::attempt($credentials)) {
             $request->session()->regenerate();
 
-            return redirect()->intended('/home')->with('success', 'Mantap Login berhasil!');
+            return redirect()->intended('/home')->with('success', 'Bravo, Login Succeeded');
         }
 
         return back()->withErrors([
             'email' => 'Email tidak sesuai.',
-            'password' => 'password anda kurang panjang'
+            'password' => 'password nya kependekan'
         ])->onlyInput('email');
     }
 
@@ -58,7 +58,7 @@ class UserController extends Controller
             'email' => $request->email,
             'password' => Hash::make($request->password),
         ]);
-        return redirect('/login')->with('success', 'Regitrasinya berhasil kawann!!, silahkan login');
+        return redirect('/login')->with('success', 'Regitration Complete!!, Now Login my friend');
     }
 
     public function logout(Request $request) {
